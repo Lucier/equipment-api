@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Equipment {
+  id String @id @default(uuid())
+  description String
+  serial String @unique
+
+  locationId String
+  location Location @relation(fields: [locationId], references: [id])
+
+}
+
+model Location {
+  id String @id @default(uuid())
+  description String
+
+  equipments Equipment[]
+}

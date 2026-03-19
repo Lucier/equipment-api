@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:3000
+
+# @name create_location
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "description": "Sala de recursos"
+}
+
+###
+
+# @name select_all_location
+GET {{baseUrl}}/locations
+Content-Type: application/json
+
+###
+
+# @name find_by_id_location
+GET {{baseUrl}}/locations/1d261993-781d-4ee7-a282-99b752fbcc48
+Content-Type: application/json
+
+################################################################
+
+# @name create_equipment
+POST {{baseUrl}}/equipments
+Content-Type: application/json
+
+{
+  "description": "Teclado ABNT2",
+  "serial": "885756464657578",
+  "locationId": "590ab569-7014-4ccf-87cc-a741defa9348"
+}
+
+###
+
+# @name select_all_equipments
+GET {{baseUrl}}/equipments
+Content-Type: application/json
+
+###
+
+# @name find_equipmente_by_serial
+GET {{baseUrl}}/equipments/serial/885756464657578
+Content-Type: application/json
+
+###
+
